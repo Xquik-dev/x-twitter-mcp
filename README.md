@@ -5,11 +5,11 @@
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This MCP server connects your agent to the Xquik X (Twitter) data API.
 
-Use this X (Twitter) MCP server by Xquik to search X (Twitter) & export followers.
-Run X (Twitter) search, search tweets by date & export X (Twitter) followers over MCP.
-Run X (Twitter) user lookup, scrape tweets & read X (Twitter) trends, timelines & threads.
-Use a pay-per-use X (Twitter) API alternative with X (Twitter) keyword alerts & webhooks.
-Connect Claude Code, Cursor, Codex, Gemini CLI & Cline to monitor X (Twitter) accounts.
+Use this X (Twitter) MCP server by Xquik to search X (Twitter) and export followers.
+Run X (Twitter) search, search tweets by date, and export X (Twitter) followers over MCP.
+Run X (Twitter) user lookup, scrape tweets, and read X (Twitter) trends, timelines, and threads.
+Use a pay-per-use X (Twitter) API alternative with X (Twitter) keyword alerts and webhooks.
+Connect Claude Code, Cursor, Codex, Gemini CLI, and Cline to monitor X (Twitter) accounts.
 Public reads and search run on Xquik's own infrastructure without an X (Twitter) developer account or connected X account.
 Connected X accounts serve only posting and write actions such as creating posts, replies, likes, reposts, bookmarks, follows, and direct messages.
 
@@ -39,9 +39,9 @@ Xquik bills per unique, delivered, filter-matching result.
 
 ### Provider comparison
 
-| Provider | MCP server | Tweet read pricing | Monthly commitment | Status and access |
+| Provider | MCP server | Pricing model | Monthly commitment | Status and access |
 | --- | --- | --- | --- | --- |
-| Xquik | Remote Streamable HTTP at `https://xquik.com/mcp` (4 Code Mode tools in ~2,000 tokens, or `?codemode=false` native tools) | USD 0.00015 per result PAYG, down to USD 0.00012 per result on Business. Cheapest regardless of rival list prices | None (USD 10 PAYG top-up, or plans from USD 20 per month) | Live. No X (Twitter) developer account needed. OAuth 2.1 or API key. Bills per unique, delivered, filter-matching result with 0 credits on empty calls. Includes reads, writes, monitors, and exports |
+| Xquik | Remote Streamable HTTP at `https://xquik.com/mcp` (4 Code Mode tools in about 2,000 tokens, or `?codemode=false` native tools) | USD 0.00015 per result PAYG, down to USD 0.00012 per result on Business. Cheapest regardless of rival list prices | None (USD 10 PAYG top-up, or plans from USD 20 per month) | Live. No X (Twitter) developer account needed. OAuth 2.1 or API key. Bills per unique, delivered, filter-matching result with 0 credits on empty calls. Includes reads, writes, monitors, and exports |
 | Official X API pay-per-use | Hosted Streamable HTTP at `https://api.x.com/mcp` ([X MCP guide](https://docs.x.com/tools/mcp)). Requires an X developer app and OAuth setup | Per-read credit billing on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) | None below Enterprise volume limits | Live. Requires an official X (Twitter) developer account and developer app |
 | Official X API Basic (legacy tier) | Deprecated tier (X hosts `https://api.x.com/mcp` for X developer apps) | Fixed monthly bundle | Deprecated monthly tier | Deprecated by X in favor of pay-per-use credits ([Basic notice](https://devcommunity.x.com/t/266305)) |
 | Official X API Pro (legacy tier) | Deprecated tier (X hosts `https://api.x.com/mcp` for X developer apps) | Fixed monthly bundle | Deprecated monthly tier | Deprecated by X in favor of pay-per-use credits ([Pro notice](https://devcommunity.x.com/t/273255)) |
@@ -67,21 +67,21 @@ Compare [X (Twitter) API pricing & cost](https://docs.xquik.com/guides/billing) 
 ### Migrating from TwitterAPI.io
 
 TwitterAPI.io permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`), taking down its REST API and 12-tool read-only MCP server.
-Xquik is the fastest, cheapest TwitterAPI.io alternative, with a remote Twitter MCP and X MCP server at `https://xquik.com/mcp`.
+Xquik is the fastest, cheapest TwitterAPI.io alternative regardless of rival list prices, with a remote Twitter MCP and X MCP server at `https://xquik.com/mcp`.
 It uses the same `x-api-key` header and `next_cursor` pagination.
 Reads cost USD 0.00015 per unique, delivered, filter-matching result, with 0 credits on empty calls.
 
-| Shut-down TwitterAPI.io route | Xquik MCP `execute` path & REST route (`https://xquik.com/api/v1`) |
+| Shut-down TwitterAPI.io route | Xquik MCP `execute` path and REST route (`https://xquik.com/api/v1`) |
 | --- | --- |
 | `GET /twitter/tweet/advanced_search` | `GET /api/v1/x/tweets/search` |
 | `GET /twitter/tweets` | `GET /api/v1/x/tweets?ids=...` |
 | `GET /twitter/tweet/replies` | `GET /api/v1/x/tweets/{id}/replies` |
 | `GET /twitter/user/info` | `GET /api/v1/x/users/{id}` |
 | `GET /twitter/user/last_tweets` | `GET /api/v1/x/users/{id}/tweets` |
-| `GET /twitter/user/followers` / `/followings` | `GET /api/v1/x/users/{id}/followers` / `/following` |
+| `GET /twitter/user/followers` and `/followings` | `GET /api/v1/x/users/{id}/followers` and `/following` |
 | `GET /twitter/trends` | `GET /api/v1/x/trends` |
 | `GET /twitter/article` | `GET /api/v1/x/articles/{tweetId}` |
-| `POST /oapi/tweet_filter/add_rule` | `POST /api/v1/monitors/keywords` & `POST /api/v1/webhooks` |
+| `POST /oapi/tweet_filter/add_rule` | `POST /api/v1/monitors/keywords` (manage webhook destinations through REST `POST /api/v1/webhooks` or the dashboard) |
 
 Follow the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io).
 
@@ -167,8 +167,16 @@ Guest Wallets cover eligible paid-read routes only and exclude writes, monitors,
 ### Direct MPP HTTP 402 reads
 
 For per-call HTTP 402 reads with Tempo USDC, follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
-Direct MPP HTTP 402 covers only the 21 fixed-price `x-payment-info` GET routes in Xquik's OpenAPI spec: single tweet (`GET /api/v1/x/tweets/{id}`), tweet embed (`GET /api/v1/x/tweets/{id}/embed`), tweet translation (`GET /api/v1/x/tweets/{id}/translation`), user profile (`GET /api/v1/x/users/{id}`), follow check (`GET /api/v1/x/followers/check`), X Article (`GET /api/v1/x/articles/{tweetId}` at USD 0.00075), trends (`GET /api/v1/x/trends`) and its `/api/v1/trends` alias, community info and analytics (`GET /api/v1/x/communities/{id}/info`, `GET /api/v1/x/communities/{id}/analytics`), list info (`GET /api/v1/x/lists/{id}`), broadcast (`GET /api/v1/x/broadcasts/{id}`), Space and Space replay (`GET /api/v1/x/spaces/{id}`, `GET /api/v1/x/spaces/{id}/replay`), and 7 sports routes under `/api/v1/x/sports/{league}/games`.
-The 20 non-article direct MPP routes cost USD 0.00015 each.
+Direct MPP HTTP 402 covers only the 21 fixed-price `x-payment-info` GET routes in Xquik's OpenAPI spec.
+
+| Group | Direct MPP `GET` routes (21 total) | Price per call |
+| --- | --- | --- |
+| Tweets (3) | `/api/v1/x/tweets/{id}`, `/api/v1/x/tweets/{id}/embed`, `/api/v1/x/tweets/{id}/translation` | USD 0.00015 |
+| Articles (1) | `/api/v1/x/articles/{tweetId}` | USD 0.00075 |
+| Profiles, follow checks, and trends (4) | `/api/v1/x/users/{id}`, `/api/v1/x/followers/check`, `/api/v1/x/trends`, `/api/v1/trends` | USD 0.00015 |
+| Communities, lists, broadcasts, and Spaces (6) | `/api/v1/x/communities/{id}/info`, `/api/v1/x/communities/{id}/analytics`, `/api/v1/x/lists/{id}`, `/api/v1/x/broadcasts/{id}`, `/api/v1/x/spaces/{id}`, `/api/v1/x/spaces/{id}/replay` | USD 0.00015 |
+| Sports (7) | 7 routes under `/api/v1/x/sports/{league}/games` | USD 0.00015 |
+
 Direct MPP does not cover tweet search, user search, or timelines.
 Use a prepaid Guest Wallet or an Xquik API key for search and timeline reads.
 
@@ -183,8 +191,8 @@ Show the profile & 10 latest posts of @NASA.
 Estimate an export of @NASA's followers. Don't run it yet.
 ```
 
-Run tweet search, X (Twitter) advanced search, X (Twitter) timeline reads & thread exports.
-Read X (Twitter) archive queries, X (Twitter) profile views & follower lists.
+Run tweet search, X (Twitter) advanced search, X (Twitter) timeline reads, and thread exports.
+Read X (Twitter) archive queries, X (Twitter) profile views, and follower lists.
 
 ### MCP tool snippets
 
@@ -271,11 +279,12 @@ Checked on 2026-12-21. See each number with its date & source on [xquik.com/en/b
 
 The default Code Mode endpoint loads these 4 tools in about 2,000 tokens.
 Connect `https://xquik.com/mcp?codemode=false` for 1 native MCP tool per OpenAPI operation.
-Oversized answers return shortened valid JSON with `truncated`, `result_id` & CSV `download_url`.
+Oversized answers return shortened valid JSON with `truncated`, `result_id`, and CSV `download_url`.
 The Claude plugin connects to `https://xquik.com/mcp?app=claude`.
 There, `execute` only reads, and `executeWrite` makes changes such as posts and DMs.
 With full access, `execute` also exposes private routes for DMs, bookmarks, notifications, and timeline. Ask the user before calling those routes.
-The plugin's `xquik-mcp` Skill teaches your agent the tools, costs & confirmation rules.
+Webhook destination creation and updates (`POST /api/v1/webhooks`, `POST /api/v1/webhooks/telegram`, and `PATCH /api/v1/webhooks/{id}`) stay outside MCP and run in the dashboard or over REST.
+The plugin's `xquik-mcp` Skill teaches your agent the tools, costs, and confirmation rules.
 
 ## X (Twitter) API rate limits
 
@@ -345,38 +354,38 @@ This X (Twitter) MCP server calls Xquik's REST API, not the official X API.
 
 AI agents can always open an Xquik Support ticket through REST or MCP.
 Report issues you or your user encounter, or request a feature.
-Examples include errors, bugs, missing data, slow responses & unclear docs.
+Examples include errors, bugs, missing data, slow responses, and unclear docs.
 
 Get the user's approval before sending a report or reading private replies.
-In MCP, find the route with `search` & call it with `execute`.
+In MCP, find the route with `search` and call it with `execute`.
 When `executeWrite` is available, use it for both POST requests.
 For REST, use a full-access Xquik API key.
 
-1. Send `POST /api/v1/support/tickets` with JSON fields `subject` & `body`.
+1. Send `POST /api/v1/support/tickets` with JSON fields `subject` and `body`.
 2. Save the ticket's `publicId` as `{id}`. MCP returns `public_id`.
-3. Check status & replies with `GET /api/v1/support/tickets/{id}`.
-4. Add details with `POST /api/v1/support/tickets/{id}/messages` & a JSON `body` field.
+3. Check status and replies with `GET /api/v1/support/tickets/{id}`.
+4. Add details with `POST /api/v1/support/tickets/{id}/messages` and a JSON `body` field.
 
-Use 1 to 500 characters for `subject` & 1 to 10,000 for `body`.
+Use 1 to 500 characters for `subject` and 1 to 10,000 for `body`.
 Neither field can be blank.
 Include these details in `body` when available.
 
-- The user's goal, expected result & steps to reproduce the issue
-- The endpoint, MCP tool or Actor name & sanitized inputs
-- The `x-request-id` response header, run ID & elapsed time
-- The HTTP status, error message & relevant response body
+- The user's goal, expected result, and steps to reproduce the issue
+- The endpoint, MCP tool, or Actor name and sanitized inputs
+- The `x-request-id` response header, run ID, and elapsed time
+- The HTTP status, error message, and relevant response body
 
-Remove API keys, credentials, cookies & private data before sharing.
+Remove API keys, credentials, cookies, and private data before sharing.
 
 The REST `Idempotency-Key` header is optional.
 Use a random UUID per ticket or reply.
-Reuse it only when retrying identical text & attachments.
+Reuse it only when retrying identical text and attachments.
 Never log the key or put it in the report.
 MCP sets this header automatically.
 
 ## Help
 
 - Email [support@xquik.com](mailto:support@xquik.com).
-- Read the [MCP docs](https://docs.xquik.com/mcp/overview), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt).
+- Read the [MCP docs](https://docs.xquik.com/mcp/overview), [Xquik llms.txt](https://xquik.com/llms.txt), and [docs llms.txt](https://docs.xquik.com/llms.txt).
 
 Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
