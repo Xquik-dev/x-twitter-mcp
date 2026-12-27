@@ -35,7 +35,7 @@ Public reads and search run on Xquik's own infrastructure. Connected X accounts 
 - `path` works with or without `/api/v1`.
 - `search`, `execute` and `executeWrite` run on Xquik's servers.
 - The sandbox adds auth and an `Idempotency-Key` for writes.
-- On the Claude plugin, `execute` only reads. Use `executeWrite` for changes.
+- On the Claude plugin, `execute` only reads. With full access, it also exposes private routes for DMs, bookmarks, notifications, and timeline. Ask the user before calling those routes. Use `executeWrite` for changes.
 - Reads cost 1 credit per returned tweet, profile, or follower, at USD 0.00015 pay-as-you-go. The USD 10 minimum buys 66,666 credits that never expire.
 - Monthly plans carry over unused credits and include unlimited monitor slots. Starter is USD 20/month (140,000 credits), Pro is USD 99/month (770,000 credits), and Business is USD 199/month (1,670,000 credits). No free tier on Xquik or marketplaces.
 - Articles cost 5 credits, AI analysis costs 2 credits per post, and empty or filtered reads cost 0 credits.
@@ -52,8 +52,9 @@ Public reads and search run on Xquik's own infrastructure. Connected X accounts 
 ## Consent rules
 
 - Run `docs`, `search` & `whoami` without confirmation.
-- Metered bulk jobs, persistent resources & state changes need
-  the user's yes. Show the exact path, method & payload first.
+- Private routes, metered bulk jobs, persistent resources & state changes need
+  the user's yes. That includes DMs, bookmarks, notifications, and timeline.
+  Show the exact path, method & payload first.
 - Estimate an extraction with `POST /api/v1/extractions/estimate` before you
   create it.
 - Never retry a write on your own. Check its state first, and retry only when

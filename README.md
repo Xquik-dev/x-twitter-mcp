@@ -274,6 +274,7 @@ Connect `https://xquik.com/mcp?codemode=false` for 1 native MCP tool per OpenAPI
 Oversized answers return shortened valid JSON with `truncated`, `result_id` & CSV `download_url`.
 The Claude plugin connects to `https://xquik.com/mcp?app=claude`.
 There, `execute` only reads, and `executeWrite` makes changes such as posts and DMs.
+With full access, `execute` also exposes private routes for DMs, bookmarks, notifications, and timeline. Ask the user before calling those routes.
 The plugin's `xquik-mcp` Skill teaches your agent the tools, costs & confirmation rules.
 
 ## X (Twitter) API rate limits
