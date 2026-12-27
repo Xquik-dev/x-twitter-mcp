@@ -59,7 +59,7 @@ Xquik bills per unique, delivered, filter-matching result.
 | Trends (`GET /api/v1/x/trends`) | 1 credit per request | USD 0.00015 PAYG | Up to 50 trends per request. |
 | Standard writes and DMs | 10 credits per completed call | USD 0.0015 PAYG | DMs, likes, reposts, bookmarks, deletes, and follows. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of attached media. |
-| Active monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Stored events and signed webhooks included. Account monitors check in 1 to 3 seconds, keyword monitors in 1.4 to 2 seconds, and post monitors in 2 to 4 seconds. |
+| Active monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Stored events and signed webhooks included. Account monitors check every 1 to 3 seconds for accounts that posted within 2 hours and about every 10 seconds for quieter accounts. Post monitors check every 2 to 4 seconds. Keyword searches can take an hour or more between checks. |
 | Discovery tools, empty, failed, or filtered calls | 0 credits | USD 0 | `docs`, `search`, `whoami`, empty searches, duplicates, and failed calls cost nothing. |
 
 Compare [X (Twitter) API pricing & cost](https://docs.xquik.com/guides/billing) or top up on [billing](https://dashboard.xquik.com/en/billing).
