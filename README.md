@@ -33,19 +33,19 @@ Sign in through your client, and OAuth handles the token.
 https://xquik.com/mcp
 ```
 
-Xquik is the cheapest X (Twitter) data API and X MCP server.
+Xquik is the cheapest X (Twitter) data API and X MCP server regardless of rival list prices.
 You need no X developer account or subscription, and Xquik and marketplaces carry no free tier.
-Xquik bills per result and charges only for delivered, unique, filter-matching results.
+Xquik bills per unique, delivered, filter-matching result.
 
 ### Provider comparison
 
 | Provider | MCP server | Tweet read pricing | Monthly commitment | Status and access |
 | --- | --- | --- | --- | --- |
-| Xquik | Remote Streamable HTTP at `https://xquik.com/mcp` (4 Code Mode tools in ~2,000 tokens, or `?codemode=false` native tools) | USD 0.00015 per result PAYG, down to USD 0.00012 per result on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | Live. No X (Twitter) developer account needed. OAuth 2.1 or API key, pay-per-result billing with 0 credits on empty calls, and reads, writes, monitors, and exports |
-| Official X API pay-per-use | Hosted Streamable HTTP at `https://api.x.com/mcp` ([X MCP guide](https://docs.x.com/tools/mcp)). Requires an X developer app and OAuth setup | USD 0.005 per post read (33x Xquik), USD 0.010 per user or follower (66x Xquik), verified 2026-12-21 on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) | None, up to 3,000,000 monthly post reads before Enterprise | Live. Requires an official X (Twitter) developer account and developer app |
-| Official X API Basic (legacy tier) | Deprecated tier (X hosts `https://api.x.com/mcp` for X developer apps) | Fixed monthly bundle | USD 200 per month | Deprecated by X in favor of pay-per-use credits ([Basic notice](https://devcommunity.x.com/t/266305)) |
-| Official X API Pro (legacy tier) | Deprecated tier (X hosts `https://api.x.com/mcp` for X developer apps) | Fixed monthly bundle | USD 5,000 per month | Deprecated by X in favor of pay-per-use credits ([Pro notice](https://devcommunity.x.com/t/273255)) |
-| TwitterAPI.io | Previously 12 read-only MCP tools | Previously USD 0.00015 per tweet, USD 0.00015 minimum per empty call | Discontinued | Permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`) |
+| Xquik | Remote Streamable HTTP at `https://xquik.com/mcp` (4 Code Mode tools in ~2,000 tokens, or `?codemode=false` native tools) | USD 0.00015 per result PAYG, down to USD 0.00012 per result on Business. Cheapest regardless of rival list prices | None (USD 10 PAYG top-up, or plans from USD 20 per month) | Live. No X (Twitter) developer account needed. OAuth 2.1 or API key. Bills per unique, delivered, filter-matching result with 0 credits on empty calls. Includes reads, writes, monitors, and exports |
+| Official X API pay-per-use | Hosted Streamable HTTP at `https://api.x.com/mcp` ([X MCP guide](https://docs.x.com/tools/mcp)). Requires an X developer app and OAuth setup | Per-read credit billing on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) | None below Enterprise volume limits | Live. Requires an official X (Twitter) developer account and developer app |
+| Official X API Basic (legacy tier) | Deprecated tier (X hosts `https://api.x.com/mcp` for X developer apps) | Fixed monthly bundle | Deprecated monthly tier | Deprecated by X in favor of pay-per-use credits ([Basic notice](https://devcommunity.x.com/t/266305)) |
+| Official X API Pro (legacy tier) | Deprecated tier (X hosts `https://api.x.com/mcp` for X developer apps) | Fixed monthly bundle | Deprecated monthly tier | Deprecated by X in favor of pay-per-use credits ([Pro notice](https://devcommunity.x.com/t/273255)) |
+| TwitterAPI.io | Previously 12 read-only MCP tools | Discontinued. Formerly billed per tweet with empty-call minimums | Discontinued | Permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`) |
 
 ### Xquik plans and credit costs
 
@@ -59,7 +59,7 @@ Xquik bills per result and charges only for delivered, unique, filter-matching r
 | Trends (`GET /api/v1/x/trends`) | 1 credit per request | USD 0.00015 PAYG | Up to 50 trends per request. |
 | Standard writes and DMs | 10 credits per completed call | USD 0.0015 PAYG | DMs, likes, reposts, bookmarks, deletes, and follows. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of attached media. |
-| Active monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Stored events and signed webhooks included. Account monitors check every second. Keyword searches can take an hour or more between checks. |
+| Active monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Stored events and signed webhooks included. Account monitors check every 1 to 3 seconds for accounts that posted within 2 hours and about every 10 seconds for quieter accounts. Post monitors check every 2 to 4 seconds. Keyword searches can take an hour or more between checks. |
 | Discovery tools, empty, failed, or filtered calls | 0 credits | USD 0 | `docs`, `search`, `whoami`, empty searches, duplicates, and failed calls cost nothing. |
 
 Compare [X (Twitter) API pricing & cost](https://docs.xquik.com/guides/billing) or top up on [billing](https://dashboard.xquik.com/en/billing).
