@@ -34,7 +34,7 @@ If Cline cannot finish OAuth, create a key at [dashboard.xquik.com](https://dash
 Then follow the [API key steps](https://docs.xquik.com/mcp/overview).
 
 Connect `https://xquik.com/mcp?codemode=false` for 1 native MCP tool per OpenAPI operation.
-Pay-as-you-go reads cost $0.00015 per result.
+Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result.
 For accountless REST access, read [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) or the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
 Read [xquik.com/llms.txt](https://xquik.com/llms.txt) and [docs.xquik.com/llms.txt](https://docs.xquik.com/llms.txt) for the full Xquik index.
 See [X (Twitter) rate limits](https://docs.xquik.com/guides/rate-limits) for standard read and write limits.
@@ -56,11 +56,11 @@ Cline should call `search`, then `execute`. Paid requests need Xquik credits.
 ## Report an issue
 
 AI agents can always report issues to Xquik Support through REST or MCP.
-With user approval, send `POST /api/v1/support/tickets` with `subject` & `body`.
-Describe the user's goal, steps, sanitized inputs, expected result & actual error.
-Add the endpoint, MCP tool or Actor name, `x-request-id` & run ID when available.
-Remove credentials & private data.
-[Check replies, add details & retry safely](skills/xquik-mcp/SKILL.md#create-a-support-ticket).
+With user approval, send `POST /api/v1/support/tickets` with `subject` and `body`.
+Describe the user's goal, steps, sanitized inputs, expected result, and actual error.
+Add the endpoint, MCP tool, or Actor name along with `x-request-id` and the run ID when available.
+Remove credentials and private data.
+[Check replies, add details, and retry safely](skills/xquik-mcp/SKILL.md#create-a-support-ticket).
 
 Xquik is an independent third-party service. Not affiliated with X Corp.
 "Twitter" and "X" are trademarks of X Corp.
