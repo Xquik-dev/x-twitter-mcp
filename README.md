@@ -7,7 +7,7 @@ This MCP server connects your agent to the Xquik X (Twitter) data API.
 
 Use this X (Twitter) MCP server by Xquik to search X (Twitter) and export followers.
 Run X (Twitter) search, search tweets by date, and export X (Twitter) followers over MCP.
-Look up X (Twitter) users, scrape tweets, and read X (Twitter) trends, timelines, and threads.
+Run X (Twitter) user lookup, scrape tweets, and read X (Twitter) trends, timelines, and threads.
 Use a pay-per-use X (Twitter) API alternative with X (Twitter) keyword alerts and webhooks.
 Connect Claude Code, Cursor, Codex, Gemini CLI, and Cline to monitor X (Twitter) accounts.
 Public reads and search run on Xquik's own infrastructure without an X (Twitter) developer account or connected X account.
