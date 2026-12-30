@@ -20,7 +20,7 @@ Never read, copy, log, or store OAuth tokens or API keys.
 Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
 Create API keys or set credit caps at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
 Read [xquik.com/llms.txt](https://xquik.com/llms.txt), [docs.xquik.com/llms.txt](https://docs.xquik.com/llms.txt), [Guest Wallets](https://docs.xquik.com/guides/guest-wallets), [MPP quickstart](https://docs.xquik.com/mpp/quickstart), and [TwitterAPI.io migration](https://docs.xquik.com/alternatives/twitterapi-io) for full product, docs, migration, and accountless REST access.
-Public reads and search run on Xquik's own infrastructure. Connected X accounts serve only posting and write actions.
+Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
 
 ## Tools
 
