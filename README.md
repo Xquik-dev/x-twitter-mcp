@@ -207,7 +207,8 @@ Xquik bills per unique, delivered, filter-matching result.
 | Trends (`GET /api/v1/x/trends`) | 1 credit per request | USD 0.00015 PAYG | Up to 50 trends per request. |
 | Standard writes and DMs | 10 credits per completed call | USD 0.0015 PAYG | DMs, likes, reposts, bookmarks, deletes, and follows. A fresh X sign-in adds 10 credits, stays charged in `signInCredits` if X refuses the write, and is refunded only if sign-in fails. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of attached media, plus 10 credits when a fresh X sign-in is needed. |
-| Active monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Stored events and signed webhooks included. Account monitors check every 1 to 3 seconds for accounts that posted within 2 hours and about every 10 seconds for quieter accounts. Post monitors check every 2 to 4 seconds. Keyword searches can take an hour or more between checks. |
+| Active account or post monitor | 40 credits per active monitor-hour | USD 0.006 per hour (USD 0.144 a day PAYG) | Stored events and signed webhooks included. Account monitors check every 1 to 3 seconds for accounts that posted within 2 hours and about every 10 seconds for quieter accounts. Post monitors check every 2 to 4 seconds. |
+| Active keyword monitor | 60 credits per active monitor-hour | USD 0.009 per hour (USD 0.216 a day PAYG) | Stored events and signed webhooks included. Keyword searches can take an hour or more between checks. |
 | Discovery tools, empty, failed, or filtered reads | 0 credits | USD 0 | `docs`, `search`, `whoami`, empty searches, duplicates, and failed reads cost nothing. A completed 10-credit X sign-in stays charged in `signInCredits` even if X refuses a write. |
 
 Compare [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or top up in [billing](https://dashboard.xquik.com/en/billing).
@@ -304,7 +305,7 @@ Posting and other writes need a connected X account.
 
 Discovery tools (`docs`, `search`, and `whoami`) and empty, filtered, or failed reads cost 0 credits.
 Public tweet, profile, and follower reads cost 1 credit each at USD 0.00015 on PAYG with a USD 10 minimum top-up, down to USD 0.00012 on Business, with no free tier on Xquik or marketplaces.
-Active monitors cost 30 credits per active monitor-hour, X Articles cost 5 credits, and AI post analysis costs 2 credits per post.
+Active account and post monitors cost 40 credits per active monitor-hour, active keyword monitors cost 60 credits per active monitor-hour, X Articles cost 5 credits, and AI post analysis costs 2 credits per post.
 
 ### Can this Twitter MCP server post tweets and send DMs?
 
