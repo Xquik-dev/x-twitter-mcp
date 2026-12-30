@@ -8,8 +8,8 @@ abstract: >-
 authors:
   - name: Xquik
     website: https://xquik.com
-url: https://github.com/Xquik-dev/xquik-mcp
-repository-code: https://github.com/Xquik-dev/xquik-mcp
+url: https://github.com/Xquik-dev/x-twitter-mcp
+repository-code: https://github.com/Xquik-dev/x-twitter-mcp
 license: MIT
 keywords:
   - Xquik
