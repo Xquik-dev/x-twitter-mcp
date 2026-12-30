@@ -59,7 +59,8 @@ Xquik bills per unique, delivered, filter-matching result.
 | Trends (`GET /api/v1/x/trends`) | 1 credit per request | USD 0.00015 PAYG | Up to 50 trends per request. |
 | Standard writes and DMs | 10 credits per completed call | USD 0.0015 PAYG | DMs, likes, reposts, bookmarks, deletes, and follows. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of attached media. |
-| Active monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Stored events and signed webhooks included. Account monitors check every 1 to 3 seconds for accounts that posted within 2 hours and about every 10 seconds for quieter accounts. Post monitors check every 2 to 4 seconds. Keyword searches can take an hour or more between checks. |
+| Active account or post monitor | 40 credits per active monitor-hour | USD 0.006 per hour (USD 0.144 a day PAYG) | Stored events and signed webhooks included. Account monitors check every 1 to 3 seconds for accounts that posted within 2 hours and about every 10 seconds for quieter accounts. Post monitors check every 2 to 4 seconds. |
+| Active keyword monitor | 60 credits per active monitor-hour | USD 0.009 per hour (USD 0.216 a day PAYG) | Stored events and signed webhooks included. Keyword searches can take an hour or more between checks. |
 | Discovery tools, empty, failed, or filtered calls | 0 credits | USD 0 | `docs`, `search`, `whoami`, empty searches, duplicates, and failed calls cost nothing. |
 
 Compare [X (Twitter) API pricing & cost](https://docs.xquik.com/guides/billing) or top up on [billing](https://dashboard.xquik.com/en/billing).
@@ -312,7 +313,8 @@ The plugin's `xquik-mcp` Skill teaches your agent the tools, costs, and confirma
 Discovery tools `docs`, `search`, and `whoami` cost nothing.
 Public tweet, profile, and follower reads cost 1 credit each, at USD 0.00015 on pay-as-you-go credits (USD 10 minimum for 66,666 credits, never expire).
 Starter (USD 20/month for 140,000 credits), Pro (USD 99/month for 770,000 credits), and Business (USD 199/month for 1,670,000 credits) include unlimited monitor slots and credit carry-over, with no free tier on Xquik or marketplaces.
-A text tweet or reply costs 30 credits plus 2 credits per started MB of media, DMs and standard writes cost 10 credits, active monitors cost 30 credits per hour, and empty or filtered calls cost 0 credits.
+A text tweet or reply costs 30 credits plus 2 credits per started MB of media, and DMs and standard writes cost 10 credits.
+Active account and post monitors cost 40 credits per hour, active keyword monitors cost 60 credits per hour, and empty or filtered calls cost 0 credits.
 
 ### What are the X (Twitter) API rate limits?
 
