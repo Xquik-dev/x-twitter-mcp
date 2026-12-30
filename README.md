@@ -44,8 +44,8 @@ Add a custom MCP app at `https://xquik.com/mcp?app=chatgpt` for read-only OAuth 
 
 ### More clients and sister repository
 
-- **Claude Code plugin.** Run `/plugin install xquik --marketplace Xquik-dev/xquik-mcp` to install the MCP server and `xquik-mcp` Skill together.
-- **Gemini CLI.** Run `gemini extensions install https://github.com/Xquik-dev/xquik-mcp`, then `/mcp auth xquik`.
+- **Claude Code plugin.** Run `/plugin install xquik --marketplace Xquik-dev/x-twitter-mcp` to install the MCP server and `xquik-mcp` Skill together.
+- **Gemini CLI.** Run `gemini extensions install https://github.com/Xquik-dev/x-twitter-mcp`, then `/mcp auth xquik`.
 - **Cline.** Follow [llms-install.md](llms-install.md).
 - **API key clients.** Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup), create a key at [dashboard.xquik.com/en/api-keys](https://dashboard.xquik.com/en/api-keys), and read the [MCP setup guide](https://docs.xquik.com/mcp/overview).
 - **REST, SDKs, CLI, and Agent Skills.** See the main [Xquik-dev/x-twitter-scraper](https://github.com/Xquik-dev/x-twitter-scraper) repository.
