@@ -1,8 +1,7 @@
 # X (Twitter) MCP server by Xquik
 
 Connect AI agents to X (Twitter) with this hosted Twitter MCP server at `https://xquik.com/mcp` to search tweets and posts, read profiles, export followers, monitor accounts, and post after approval.
-Public reads and search run on Xquik's own infrastructure without an X (Twitter) developer account or connected X account.
-Connected X accounts serve only posting and write actions such as creating posts, replies, likes, reposts, bookmarks, follows, and direct messages.
+Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
 
 ## Connect the Twitter MCP server
 
@@ -298,8 +297,8 @@ Xquik hosts `https://xquik.com/mcp` over Streamable HTTP with OAuth 2.1 or 1 Xqu
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads and search run on Xquik's own infrastructure with OAuth sign-in or 1 Xquik API key.
-Connected X (Twitter) accounts serve only posting and write actions such as creating posts, replies, likes, reposts, bookmarks, follows, and direct messages.
+No. Public reads need only an Xquik API key or OAuth 2.1 sign-in.
+Posting and other writes need a connected X account.
 
 ### What does a call cost?
 
