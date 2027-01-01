@@ -272,10 +272,9 @@ Use a prepaid Guest Wallet or an Xquik API key for search and timeline reads.
 
 ## X (Twitter) API rate limits
 
-- Standard X (Twitter) API rate limits allow 500 reads per second.
-- Resource changes allow 6,000 requests per minute, and X (Twitter) actions allow 120.
+- Standard X (Twitter) API rate limits allow 500 reads per second and 6,000 changes per minute per account, including connected X write actions.
 - Wait for `Retry-After` or `error.retry_after` after HTTP `429` responses.
-- Read every bucket in the [X (Twitter) rate limits guide](https://docs.xquik.com/guides/rate-limits).
+- See the [X (Twitter) rate limits guide](https://docs.xquik.com/guides/rate-limits) for read and change limits and `Retry-After` handling.
 
 ## Data & privacy
 
