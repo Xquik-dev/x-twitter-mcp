@@ -205,11 +205,11 @@ Xquik bills per unique, delivered, filter-matching result.
 | Business plan | USD 199 per month for 1,670,000 credits | USD 0.00012 per result | Saves 20% versus PAYG. Unused credits carry over and monitor slots are unlimited. |
 | Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, and replies. X Articles cost 5 credits. AI post analysis costs 2. |
 | Trends (`GET /api/v1/x/trends`) | 1 credit per request | USD 0.00015 PAYG | Up to 50 trends per request. |
-| Standard writes and DMs | 10 credits per completed call | USD 0.0015 PAYG | DMs, likes, reposts, bookmarks, deletes, and follows. A fresh X sign-in adds 10 credits, stays charged in `signInCredits` if X refuses the write, and is refunded only if sign-in fails. |
-| Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of attached media, plus 10 credits when a fresh X sign-in is needed. |
+| Standard writes and DMs | 10 credits per completed call | USD 0.0015 PAYG | DMs, likes, reposts, bookmarks, deletes, and follows. Each fresh X sign-in adds 10 credits, up to 2 sign-ins per write. Xquik refunds a failed sign-in, while a completed sign-in stays charged in `billing.signInCredits` even if X refuses the write. |
+| Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of attached media, plus 10 credits per fresh X sign-in, up to 2 sign-ins per write. Xquik refunds a failed sign-in, while a completed sign-in stays charged in `billing.signInCredits` even if X refuses the write. |
 | Active account or post monitor | 40 credits per active monitor-hour | USD 0.006 per hour (USD 0.144 a day PAYG) | Stored events and signed webhooks included. Account monitors check every 1 to 3 seconds for accounts that posted within 2 hours and about every 10 seconds for quieter accounts. Post monitors check every 2 to 4 seconds. |
 | Active keyword monitor | 60 credits per active monitor-hour | USD 0.009 per hour (USD 0.216 a day PAYG) | Stored events and signed webhooks included. Keyword searches can take an hour or more between checks. |
-| Discovery tools, empty, failed, or filtered reads | 0 credits | USD 0 | `docs`, `search`, `whoami`, empty searches, duplicates, and failed reads cost nothing. A completed 10-credit X sign-in stays charged in `signInCredits` even if X refuses a write. |
+| Discovery tools, empty, failed, or filtered reads | 0 credits | USD 0 | `docs`, `search`, `whoami`, empty searches, duplicates, and failed reads cost nothing. Completed X sign-ins cost 10 credits each, up to 2 sign-ins per write. Xquik refunds a failed sign-in, while a completed sign-in stays charged in `billing.signInCredits` even if X refuses a write. |
 
 Compare [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or top up in [billing](https://dashboard.xquik.com/en/billing).
 
@@ -308,7 +308,7 @@ Active account and post monitors cost 40 credits per active monitor-hour, active
 
 ### Can this Twitter MCP server post tweets and send DMs?
 
-Yes. After you connect an X account in the Xquik dashboard and approve the action, agents can create posts or replies (30 credits text-only, plus 2 credits per started MB of media) and run likes, reposts, follows, bookmarks, or DMs (10 credits each). When a write needs a fresh X sign-in, that 10-credit sign-in stays charged in `signInCredits` even if X refuses the write (refunded only if sign-in fails).
+Yes. After you connect an X account in the Xquik dashboard and approve the action, agents can create posts or replies (30 credits text-only, plus 2 credits per started MB of media) and run likes, reposts, follows, bookmarks, or DMs (10 credits each). A write can require up to 2 fresh X sign-ins at 10 credits each. Xquik refunds a failed sign-in, while a completed sign-in stays charged in `billing.signInCredits` even if X refuses the write.
 On `https://xquik.com/mcp?app=claude`, writes use `executeWrite` while `execute` stays read-only.
 
 ### Which AI clients work with this X (Twitter) MCP server?
