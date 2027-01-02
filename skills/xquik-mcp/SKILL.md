@@ -40,7 +40,7 @@ Public reads need no X developer account and no connected X account. Posting and
 - Reads cost 1 credit per unique, delivered, filter-matching tweet, profile, or follower, at USD 0.00015 pay-as-you-go. The USD 10 minimum buys 66,666 credits that never expire.
 - Monthly plans carry over unused credits and include unlimited monitor slots. Starter is USD 20 per month (140,000 credits), Pro is USD 99 per month (770,000 credits), and Business is USD 199 per month (1,670,000 credits). Xquik and marketplaces carry no free tier.
 - Articles cost 5 credits, AI analysis costs 2 credits per post, and empty or filtered reads cost 0 credits.
-- A text tweet or reply costs 30 credits plus 2 credits per started MB of media. DMs and standard writes cost 10 credits.
+- A text tweet or reply costs 30 credits (with or without a URL), plus 2 credits per started MB of media. DMs and standard writes cost 10 credits. A write can require up to 2 fresh X sign-ins at 10 credits each. Xquik refunds a failed sign-in, while a completed sign-in stays charged in `billing.signInCredits` even if X refuses the write.
 - An active account or post monitor costs 40 credits an hour, and an active keyword monitor costs 60 credits an hour, with stored events and signed webhooks included. Account monitors check every 1 to 3 seconds for accounts that posted within 2 hours and about every 10 seconds for quieter accounts. Post monitors check every 2 to 4 seconds. Keyword searches can take an hour or more between checks.
 - For accountless REST reads, Guest Wallets fund USD 10 to USD 250 using a random UUID v4 `Idempotency-Key` from `uuidgen` for eligible paid-read routes. Direct MPP HTTP 402 covers only the 21 fixed-price `x-payment-info` GET routes (USD 0.00075 for X Articles, USD 0.00015 on the other 20 routes) and excludes tweet search, user search, and timelines.
 - Standard limits allow 500 reads per second and 6,000 changes per minute per account, including connected X write actions.
@@ -103,6 +103,7 @@ For REST, use a full-access Xquik API key.
 
 Use 1 to 500 characters for `subject` and 1 to 10,000 for `body`.
 Neither field can be blank.
+Text tickets without file attachments have no per-account hourly or daily limit and no cooldown.
 Include these details in `body` when available.
 
 - The user's goal, expected result, and steps to reproduce the issue
