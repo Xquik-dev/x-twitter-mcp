@@ -37,7 +37,7 @@ Connect `https://xquik.com/mcp?codemode=false` for 1 native MCP tool per OpenAPI
 Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result.
 For accountless REST access, read [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) or the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
 Read [xquik.com/llms.txt](https://xquik.com/llms.txt) and [docs.xquik.com/llms.txt](https://docs.xquik.com/llms.txt) for the full Xquik index.
-See [X (Twitter) rate limits](https://docs.xquik.com/guides/rate-limits) for standard read and write limits.
+See [X (Twitter) rate limits](https://docs.xquik.com/guides/rate-limits) for standard read limits and `Retry-After` handling.
 
 ## Tools
 
