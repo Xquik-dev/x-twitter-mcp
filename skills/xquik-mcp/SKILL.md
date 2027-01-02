@@ -43,7 +43,7 @@ Public reads need no X developer account and no connected X account. Posting and
 - A text tweet or reply costs 30 credits (with or without a URL), plus 2 credits per started MB of media. DMs and standard writes cost 10 credits. A write can require up to 2 fresh X sign-ins at 10 credits each. Xquik refunds a failed sign-in, while a completed sign-in stays charged in `billing.signInCredits` even if X refuses the write.
 - An active account or post monitor costs 40 credits an hour, and an active keyword monitor costs 60 credits an hour, with stored events and signed webhooks included. Account monitors check every 1 to 3 seconds for accounts that posted within 2 hours and about every 10 seconds for quieter accounts. Post monitors check every 2 to 4 seconds. Keyword searches can take an hour or more between checks.
 - For accountless REST reads, Guest Wallets fund USD 10 to USD 250 using a random UUID v4 `Idempotency-Key` from `uuidgen` for eligible paid-read routes. Direct MPP HTTP 402 covers only the 21 fixed-price `x-payment-info` GET routes (USD 0.00075 for X Articles, USD 0.00015 on the other 20 routes) and excludes tweet search, user search, and timelines.
-- Standard limits allow 500 reads per second and 6,000 changes per minute per account, including connected X write actions.
+- Standard read limits allow 500 GET, HEAD, and OPTIONS requests per second per account across all API keys. Wait for `Retry-After` after HTTP `429` responses.
 - MCP results use snake_case fields and Unix timestamps.
 - Lists return `has_more` and `next_cursor`. Send `next_cursor` back unchanged as `cursor`.
 - Tool output stays within 24,000 characters.
